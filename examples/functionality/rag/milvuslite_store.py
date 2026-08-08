@@ -9,8 +9,12 @@ src_path = Path(__file__).resolve().parent.parent.parent.parent / "src"
 if str(src_path) not in sys.path:
     sys.path.insert(0, str(src_path))
 
-from agentscope.rag import MilvusLiteStore, Document, DocMetadata  # noqa: E402
-from agentscope.message import TextBlock  # noqa: E402
+from agentscope.rag import (
+    MilvusLiteStore,
+    Document,
+    DocMetadata,
+)  # noqa: E402 pylint: disable=C0413
+from agentscope.message import TextBlock  # noqa: E402 pylint: disable=C0413
 
 
 async def example_basic_operations() -> None:
@@ -33,7 +37,9 @@ async def example_basic_operations() -> None:
     test_docs = [
         Document(
             metadata=DocMetadata(
-                content=TextBlock(text="Artificial Intelligence is the future"),
+                content=TextBlock(
+                    text="Artificial Intelligence is the future",
+                ),
                 doc_id="doc_1",
                 chunk_id=0,
                 total_chunks=1,
@@ -128,7 +134,9 @@ async def example_filter_search() -> None:
         ),
         Document(
             metadata=DocMetadata(
-                content=TextBlock(text="Java is used for enterprise applications"),
+                content=TextBlock(
+                    text="Java is used for enterprise applications",
+                ),
                 doc_id="prog_2",
                 chunk_id=0,
                 total_chunks=1,
@@ -166,7 +174,10 @@ async def example_filter_search() -> None:
     )
     print(f"\n✓ Search without filter: {len(all_results)} results")
     for i, result in enumerate(all_results, 1):
-        print(f"  {i}. Doc ID: {result.metadata.doc_id}, Score: {result.score:.4f}")
+        print(
+            f"  {i}. Doc ID: {result.metadata.doc_id}, "
+            f"Score: {result.score:.4f}",
+        )
 
     # Search with filter for programming docs
     prog_results = await store.search(
@@ -179,7 +190,10 @@ async def example_filter_search() -> None:
         f"{len(prog_results)} results",
     )
     for i, result in enumerate(prog_results, 1):
-        print(f"  {i}. Doc ID: {result.metadata.doc_id}, Score: {result.score:.4f}")
+        print(
+            f"  {i}. Doc ID: {result.metadata.doc_id}, "
+            f"Score: {result.score:.4f}",
+        )
 
     # Search with filter for AI docs
     ai_results = await store.search(
@@ -192,7 +206,10 @@ async def example_filter_search() -> None:
         f"{len(ai_results)} results",
     )
     for i, result in enumerate(ai_results, 1):
-        print(f"  {i}. Doc ID: {result.metadata.doc_id}, Score: {result.score:.4f}")
+        print(
+            f"  {i}. Doc ID: {result.metadata.doc_id}, "
+            f"Score: {result.score:.4f}",
+        )
 
 
 async def example_multiple_chunks() -> None:
@@ -251,9 +268,16 @@ async def example_multiple_chunks() -> None:
 
     print("\n✓ Search results for multi-chunk document:")
     for i, result in enumerate(results, 1):
-        print(f"  {i}. Chunk {result.metadata.chunk_id}/{result.metadata.total_chunks}")
-        print(f"     Content: {result.metadata.content}")
-        print(f"     Score: {result.score:.4f}")
+        print(
+            f"  {i}. Chunk {result.metadata.chunk_id}/"
+            f"{result.metadata.total_chunks}",
+        )
+        print(
+            f"     Content: {result.metadata.content}",
+        )
+        print(
+            f"     Score: {result.score:.4f}",
+        )
 
 
 async def example_distance_metrics() -> None:
