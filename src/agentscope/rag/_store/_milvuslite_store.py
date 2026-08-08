@@ -65,12 +65,12 @@ class MilvusLiteStore(VDBStoreBase):
             ) from e
 
         client_kwargs = client_kwargs or {}
-        
+
         # Initialize MilvusClient with uri and optional token
         init_params = {"uri": uri, **client_kwargs}
         if token is not None:
             init_params["token"] = token
-            
+
         self._client = MilvusClient(**init_params)
 
         self.collection_name = collection_name
@@ -107,8 +107,10 @@ class MilvusLiteStore(VDBStoreBase):
             # Generate a unique integer ID based on hash
             # Use hash of doc_id + chunk_id to create a stable integer ID
             id_str = f"{doc.metadata.doc_id}_{doc.metadata.chunk_id}"
-            unique_id = abs(hash(id_str)) % (10 ** 10)  # Keep it within reasonable range
-            
+            unique_id = abs(hash(id_str)) % (
+                10**10
+            )  # Keep it within reasonable range
+
             # Prepare data entry with vector and metadata
             entry = {
                 "id": unique_id,
@@ -170,13 +172,16 @@ class MilvusLiteStore(VDBStoreBase):
         for hits in results:
             for hit in hits:
                 # Check score threshold
-                if score_threshold is not None and hit["distance"] < score_threshold:
+                if (
+                    score_threshold is not None
+                    and hit["distance"] < score_threshold
+                ):
                     continue
 
                 # Get metadata from entity
                 entity = hit["entity"]
                 from ...message import TextBlock
-                
+
                 doc_metadata = DocMetadata(
                     content=TextBlock(text=entity.get("content", "")),
                     doc_id=entity.get("doc_id", ""),

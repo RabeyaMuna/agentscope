@@ -9,12 +9,12 @@ src_path = Path(__file__).resolve().parent.parent.parent.parent / "src"
 if str(src_path) not in sys.path:
     sys.path.insert(0, str(src_path))
 
-from agentscope.rag import (
-    MilvusLiteStore,
-    Document,
-    DocMetadata,
-)  # noqa: E402 pylint: disable=C0413
 from agentscope.message import TextBlock  # noqa: E402 pylint: disable=C0413
+from agentscope.rag import (  # noqa: E402 pylint: disable=C0413
+    DocMetadata,
+    Document,
+    MilvusLiteStore,
+)
 
 
 async def example_basic_operations() -> None:
@@ -288,7 +288,7 @@ async def example_distance_metrics() -> None:
 
     # Test with different metrics
     metrics = ["COSINE", "L2", "IP"]
-    
+
     for metric in metrics:
         print(f"\n--- Testing {metric} metric ---")
         store = MilvusLiteStore(
@@ -315,7 +315,7 @@ async def example_distance_metrics() -> None:
             query_embedding=[0.1, 0.2, 0.3, 0.4],
             limit=1,
         )
-        
+
         print(f"✓ {metric} metric: Score = {results[0].score:.4f}")
 
 
@@ -338,6 +338,7 @@ async def main() -> None:
     except Exception as e:
         print(f"\n✗ Test failed with error: {e}")
         import traceback
+
         traceback.print_exc()
 
 
