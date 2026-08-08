@@ -1,12 +1,10 @@
 # -*- coding: utf-8 -*-
 """The Milvus Lite vector store implementation."""
-import json
 from typing import Any, Literal, TYPE_CHECKING
 
 from .._reader import Document
 from ._store_base import VDBStoreBase
 from .._document import DocMetadata
-from ..._utils._common import _map_text_to_uuid
 from ...types import Embedding
 
 if TYPE_CHECKING:
@@ -105,7 +103,7 @@ class MilvusLiteStore(VDBStoreBase):
 
         # Prepare data for insertion using the new MilvusClient API
         data = []
-        for idx, doc in enumerate(documents):
+        for doc in documents:
             # Generate a unique integer ID based on hash
             # Use hash of doc_id + chunk_id to create a stable integer ID
             id_str = f"{doc.metadata.doc_id}_{doc.metadata.chunk_id}"
@@ -200,7 +198,7 @@ class MilvusLiteStore(VDBStoreBase):
     async def delete(
         self,
         ids: list[str] | None = None,
-        filter: str | None = None,
+        filter: str | None = None,  # pylint: disable=redefined-builtin
         **kwargs: Any,
     ) -> None:
         """Delete documents from the Milvus vector store.
